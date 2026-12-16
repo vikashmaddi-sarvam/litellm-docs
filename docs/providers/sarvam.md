@@ -24,10 +24,11 @@ LiteLLM supports Sarvam's OpenAI-compatible chat API, including Sarvam 105B and 
 | `sarvam/gemma4` | 256K | 256K | Text, image | $0.37 / $0.96 |
 | `sarvam/deepseekv4.1-flash-1017` | 1M | 1M | Text, image | $0.15 / $0.59 |
 | `sarvam/deepseekv4.1-flash-1017-interactive` | 1M | 1M | Text, image | $0.27 / $1.12 |
+| `sarvam/deepseekv4.1-flash-1214` <SinceVersion v="1.115.0" /> | 1M | 1M | Text, image | $0.15 / $0.59 |
 
 Except on `sarvam-105b-conversations`, Max output is the whole context window, which the prompt and `max_tokens` share. Sarvam rejects a request whose prompt tokens plus `max_tokens` exceed the context.
 
-USD values are converted from Sarvam's INR rates at ₹94 per USD. `sarvam-105b`, `sarvam-105b-conversations`, and `deepseekv4.1-flash-1017` show Sarvam's introductory rates, which apply [through the end of 2026](https://docs.sarvam.ai/api/getting-started/pricing). See [Sarvam Token Factory pricing](https://www.sarvam.ai/token-factory/pricing) for the current INR rates.
+USD values are converted from Sarvam's INR rates at ₹94 per USD. `sarvam-105b`, `sarvam-105b-conversations`, `deepseekv4.1-flash-1017`, and `deepseekv4.1-flash-1214` show Sarvam's introductory rates, which apply [through the end of 2026](https://docs.sarvam.ai/api/getting-started/pricing). See [Sarvam Token Factory pricing](https://www.sarvam.ai/token-factory/pricing) for the current INR rates.
 
 LiteLLM sends `sarvam-105b` and `sarvam-105b-conversations` to `https://api.sarvam.ai/v1`, the API they used before, and every other model to `https://api.sarvam.ai/v2`. Sarvam's `/v1` API serves only those two models, so remove any `api_base` that points at `https://api.sarvam.ai/v1` from the other models. Before v1.112.0, LiteLLM sends every `sarvam/` model to `/v1`, so only `sarvam-105b` and `sarvam-105b-conversations` work on older versions.
 
@@ -35,7 +36,7 @@ Sarvam retired the legacy `sarvam-m` model on both `/v1` and `/v2`. If you are u
 
 On `/v1`, `sarvam-105b-conversations` returns at most 8,192 output tokens, and Sarvam rejects a larger `max_tokens` with a 400 error.
 
-All models support tool calling, streaming, structured output (`response_format`), system messages, `tool_choice`, and parallel tool calls. Prompt caching is supported on all seven models: `sarvam-105b`, `sarvam-105b-conversations`, `glm5.3`, `glm5.3-flash`, `gemma4`, `deepseekv4.1-flash-1017`, and `deepseekv4.1-flash-1017-interactive`.
+All models support tool calling, streaming, structured output (`response_format`), system messages, `tool_choice`, and parallel tool calls. Prompt caching is supported on all eight models: `sarvam-105b`, `sarvam-105b-conversations`, `glm5.3`, `glm5.3-flash`, `gemma4`, `deepseekv4.1-flash-1017`, `deepseekv4.1-flash-1017-interactive`, and `deepseekv4.1-flash-1214`. Before v1.115.0, LiteLLM has no cost map entry for `deepseekv4.1-flash-1214`, so it rejects `tools`, `tool_choice`, and `reasoning_effort` on it unless you list them in `allowed_openai_params`, and it records no spend for its calls.
 
 ## Usage
 
